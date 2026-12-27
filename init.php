@@ -1,23 +1,23 @@
 <?php defined('SYSPATH') or die('No direct script access.');
 $reserved_words = '(?!(tags|people|page|created))';
 
-Route::set('kwalbum_media', 'kwalbum/media/<file>', array(
+Route::set('kwalbum_media', 'kwalbum/media/<file>', [
 		'file' => '.+',
-	))
-	->defaults(array(
+	])
+	->defaults([
 		'controller' => 'kwalbum',
 		'action'     => 'media',
-	));
+	]);
 
-Route::set('kwalbum_node_modules', 'kwalbum/node_modules/<file>', array(
+Route::set('kwalbum_node_modules', 'kwalbum/node_modules/<file>', [
     'file' => '.+',
-))
-    ->defaults(array(
+])
+    ->defaults([
         'controller' => 'kwalbum',
         'action'     => 'node_modules',
-    ));
+    ]);
 
-Route::set('Kwalbum_Item', 'kwalbum/~<id>(/<year>(/<month>(/<day>))(/to/<year2>(/<month2>(/<day2>))))(/<location>)(/tags/<tags>)(/people/<people>)(/created/<created_date>(/<created_time>))(/~item(/<action>(<ext>)))(/page/<page>)', array(
+Route::set('Kwalbum_Item', 'kwalbum/~<id>(/<year>(/<month>(/<day>))(/to/<year2>(/<month2>(/<day2>))))(/<location>)(/tags/<tags>)(/people/<people>)(/created/<created_date>(/<created_time>))(/~item(/<action>(<ext>)))(/page/<page>)', [
 		'id' => '[0-9]+',
 		'action' => '[a-zA-Z0-9]+?',
 		'created_date' => '[0-9-]{10}',
@@ -33,13 +33,13 @@ Route::set('Kwalbum_Item', 'kwalbum/~<id>(/<year>(/<month>(/<day>))(/to/<year2>(
 		'tags' => '.+?',
 		'people' => '.+?',
 		'page' => '[0-9]+'
-	))
-	->defaults(array(
+	])
+	->defaults([
 		'controller' => 'item',
 		'action'     => 'index',
-	));
+	]);
 
-Route::set('kwalbum_browse', 'kwalbum(/<year>(/<month>(/<day>))(/to/<year2>(/<month2>(/<day2>))))(/<location>)(/tags/<tags>)(/people/<people>)(/created/<created_date>(/<created_time>))(/~<controller>(/<action>(<ext>)))(/page/<page>)', array(
+Route::set('kwalbum_browse', 'kwalbum(/<year>(/<month>(/<day>))(/to/<year2>(/<month2>(/<day2>))))(/<location>)(/tags/<tags>)(/people/<people>)(/created/<created_date>(/<created_time>))(/~<controller>(/<action>(<ext>)))(/page/<page>)', [
 		'controller'   => '[a-zA-Z]+?',
 		'action'   => '[a-zA-Z0-9]+?',
 		'created_date' => '[0-9-]{10}',
@@ -55,8 +55,8 @@ Route::set('kwalbum_browse', 'kwalbum(/<year>(/<month>(/<day>))(/to/<year2>(/<mo
 		'tags' => '.+?',
 		'people' => '.+?',
 		'page' => '[0-9]+'
-	))
-	->defaults(array(
+	])
+	->defaults([
 		'controller' => 'browse',
 		'action'     => 'index',
-	));
+	]);

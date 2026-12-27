@@ -1,12 +1,12 @@
 <?php
 $config = Kohana::$config->load('kwalbum');
 $all_locations_returned = Model_Kwalbum_Location::getAllArray();
-$locations = array();
+$locations = [];
 foreach ($all_locations_returned as $loc) {
     $full_name = Model_Kwalbum_Location::getFullName($loc['parent_name'], $loc['name']);
 	$locations[$full_name.$loc['id']] = $loc;
 }
-uksort($locations, 'strnatcasecmp');
+uksort($locations, strnatcasecmp(...));
 $hide_levels = Model_Kwalbum_Item::$hide_level_names;
 
 echo HTML::script($kwalbum_url.'/media/ajax/jquery.jeditable.mini.js')

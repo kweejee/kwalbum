@@ -87,14 +87,14 @@ class Controller_Kwalbum extends Controller_Template
             $day = $day ?: 1; // default start day to first day
             $this->date = new DateTime("{$year}-{$month}-{$day}");
             $this->date2 = new DateTime("{$year2}-{$month2}-{$day2}");
-            Model_Kwalbum_Item::append_where('date', array($this->date, $this->date2));
+            Model_Kwalbum_Item::append_where('date', [$this->date, $this->date2]);
         }
 
         // tags
         if (!empty($this->request->param('tags'))) {
             $this->tags = explode(',', rawurldecode($this->request->param('tags')));
             Model_Kwalbum_Item::append_where('tags', $this->tags);
-        } elseif (!empty($_GET['tags']) && is_array($_GET['tags']) && !empty(trim(implode($_GET['tags'])))) {
+        } elseif (!empty($_GET['tags']) && is_array($_GET['tags']) && !empty(trim(implode('', $_GET['tags'])))) {
             $this->tags = $_GET['tags'];
             Model_Kwalbum_Item::append_where('tags', $this->tags);
             $redirect = true;
@@ -105,7 +105,7 @@ class Controller_Kwalbum extends Controller_Template
         if (!empty($this->request->param('people'))) {
             $this->people = explode(',', rawurldecode($this->request->param('people')));
             Model_Kwalbum_Item::append_where('people', $this->people);
-        } elseif (!empty($_GET['people']) && is_array($_GET['people']) && !empty(trim(implode($_GET['people'])))) {
+        } elseif (!empty($_GET['people']) && is_array($_GET['people']) && !empty(trim(implode('', $_GET['people'])))) {
             $this->people = $_GET['people'];
             Model_Kwalbum_Item::append_where('people', $this->people);
             $redirect = true;

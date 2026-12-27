@@ -111,10 +111,10 @@ class Model_Kwalbum_Person extends Kwalbum_MultiModel
     }
 
     static public function get_name_array($min_count = 1, $limit = null, $offset = 0,
-                                          $name = '', $order = 'name ASC', $not_included = array()): array
+                                          $name = '', $order = 'name ASC', $not_included = []): array
     {
         $name = trim($name);
-        $tags = array();
+        $tags = [];
         $query = '';
         $db = Database::instance();
 

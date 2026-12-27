@@ -46,7 +46,7 @@ echo $kwalbum_url_params;
 		</tr>
 		<tr style="vertical-align:top">
 		<td colspan="2">
-			<textarea cols="60" rows="20" name="description" id="description"><?php echo (isset($description) ? $description : null)?></textarea>
+			<textarea cols="60" rows="20" name="description" id="description"><?php echo ($description ?? null)?></textarea>
 		</td>
 		<td>
 			<select name="group_option" id="group_option">

@@ -12,7 +12,7 @@ use Google\Cloud\Core\Timestamp;
 
 class Controller_Item extends Controller_Kwalbum
 {
-    function before(): void
+    public function before(): void
     {
         $this->auto_render = false;
         parent::before();
@@ -22,7 +22,7 @@ class Controller_Item extends Controller_Kwalbum
         }
     }
 
-    function action_index(): void
+    public function action_index(): void
     {
         $this->item->increase_count();
         $this->auto_render = true;
@@ -36,34 +36,34 @@ class Controller_Item extends Controller_Kwalbum
         //$this->template->title = 'single item';
     }
 
-    function action_hidden(): void
+    public function action_hidden(): void
     {
         $this->_send_file($this->item->real_path . $this->item->filename);
     }
 
-    function action_thumbnail(): void
+    public function action_thumbnail(): void
     {
         $this->_send_file($this->item->real_path . 't/' . $this->item->filename, '_thumbnail');
     }
 
-    function action_resize(): void
+    public function action_resize(): void
     {
         $this->action_resized();
     }
 
-    function action_resized(): void
+    public function action_resized(): void
     {
         $this->item->increase_count();
         $this->_send_file($this->item->real_path . 'r/' . $this->item->filename, '_resized');
     }
 
-    function action_original(): void
+    public function action_original(): void
     {
         $this->item->increase_count();
         $this->_send_file($this->item->real_path . $this->item->filename);
     }
 
-    function action_download(): void
+    public function action_download(): void
     {
         $this->item->increase_count();
         $bucket = Kwalbum_Helper::getGoogleBucket();

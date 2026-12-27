@@ -94,7 +94,7 @@ class Controller_Ajax extends Controller_Kwalbum
     {
         $item = Model::factory('Kwalbum_Item')->load((int)$_GET['item']);
         $this->_testPermission($item);
-        $vis = array();
+        $vis = [];
         foreach (Model_Kwalbum_Item::$hide_level_names as $level => $name) {
             if ($this->user->permission_level >= $level) {
                 $vis[] = $name;

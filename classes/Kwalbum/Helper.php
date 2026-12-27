@@ -119,7 +119,7 @@ class Kwalbum_Helper
      */
     public static function getThumbnailLink(Model_Kwalbum_Item $item, string $kwalbum_url, string $kwalbum_url_params = ''): string
     {
-        $cleaned_description = strip_tags(str_replace(array('<br>', '<br/>'), ' ', $item->description));
+        $cleaned_description = strip_tags(str_replace(['<br>', '<br/>'], ' ', $item->description));
         $description = '';
         $description_only = $item->type == 'description only' || $item->type == 'gpx' || $item->type == 'geojson';
 
@@ -148,7 +148,7 @@ class Kwalbum_Helper
         return HTML::anchor(
                 "{$kwalbum_url}/~{$item->id}/{$kwalbum_url_params}",
                 $link_text,
-                array('class' => 'kwalbumThumbnailLink', 'id' => "kwalbumItem_{$item->id}")
+                ['class' => 'kwalbumThumbnailLink', 'id' => "kwalbumItem_{$item->id}"]
             )
             . "<br/>\n"
             . ($description ? '<div class="kwalbumThumbnailDescriptionBox">' . $description . '</div>' : '')

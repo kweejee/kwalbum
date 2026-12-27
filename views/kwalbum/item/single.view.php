@@ -22,7 +22,7 @@
 <?php
 echo ' <span class="kwalbumPageNumbers">(item '.$item_index.' of '.$total_items.') - '
 	.HTML::anchor($kwalbum_url.'/'
-	.($kwalbum_url_params ? $kwalbum_url_params : null)
+	.($kwalbum_url_params ?: null)
 	.($page_number > 1 ? 'page/'.$page_number.'/' : null)
 	.(($kwalbum_url_params or $page_number > 1) ? null : '~browse/'),
 	'back to browsing').'</span>'

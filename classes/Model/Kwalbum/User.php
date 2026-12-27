@@ -10,17 +10,17 @@
  * @package kwalbum
  * @since 3.0 Jul 6, 2009
  */
-class Model_Kwalbum_User extends Kwalbum_Model
+class Model_Kwalbum_User extends Kwalbum_Model implements \Stringable
 {
     public $id, $name, $login_name, $email, $token, $visit_date, $permission_level, $reset_code;
     private $_password;
-    static $permissions = array('see public items',
+    static $permissions = ['see public items',
         ', see items requiring being logged in, comment on items',
         ', see private items, see full people names',
         ', add items, edit and delete items they add, see contributor only items',
         ', edit and delete all items, see editor only items',
-        ', see admin only items, access all admin pages');
-    static $permission_names = array('', 'Member', 'Privileged', 'Contributor', 'Editor', 'Admin');
+        ', see admin only items, access all admin pages'];
+    static $permission_names = ['', 'Member', 'Privileged', 'Contributor', 'Editor', 'Admin'];
 
     /**
      * Load a user where $field equals $value
@@ -46,7 +46,7 @@ class Model_Kwalbum_User extends Kwalbum_Model
                 LIMIT 1")
                 ->param(':value', $value)
                 ->execute();
-        } catch (Exception $e) {
+        } catch (Exception) {
             return $this;
         }
 
@@ -97,10 +97,10 @@ class Model_Kwalbum_User extends Kwalbum_Model
             ->param(':login_name', $this->login_name)
             ->param(':email', $this->email)
             ->param(':password', $this->_password)
-            ->param(':token', $this->token ? $this->token : '')
+            ->param(':token', $this->token ?: '')
             ->param(':visit_dt', $this->visit_date)
             ->param(':permission_level', $this->permission_level)
-            ->param(':reset_code', $this->reset_code ? $this->reset_code : '');
+            ->param(':reset_code', $this->reset_code ?: '');
 
         $result = $query->execute();
         if ($this->loaded == false) {
@@ -111,7 +111,7 @@ class Model_Kwalbum_User extends Kwalbum_Model
 
     static public function getAllArray($order = 'name ASC'): array
     {
-        $users = array();
+        $users = [];
 
         $result = DB::query(Database::SELECT,
             "SELECT id
@@ -209,7 +209,7 @@ class Model_Kwalbum_User extends Kwalbum_Model
             }
             unset($_SESSION['kwalbum_id']);
             unset($_SESSION['kwalbum_edit']);
-            setcookie('kwalbum', '', time() - 36000, '/');
+            setcookie('kwalbum', '', ['expires' => time() - 36000, 'path' => '/']);
             session_write_close();
             $this->clear();
             return $this;
@@ -238,7 +238,7 @@ class Model_Kwalbum_User extends Kwalbum_Model
                 }
                 unset($_SESSION['kwalbum_id']);
                 unset($_SESSION['kwalbum_edit']);
-                setcookie('kwalbum', '', time() - 36000, '/');
+                setcookie('kwalbum', '', ['expires' => time() - 36000, 'path' => '/']);
                 return $this->clear();
             }
         }
@@ -256,9 +256,9 @@ class Model_Kwalbum_User extends Kwalbum_Model
         $this->loaded = false;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
-        return $this->name;
+        return (string) $this->name;
     }
 
     public function __get($key)
@@ -310,7 +310,7 @@ class Model_Kwalbum_User extends Kwalbum_Model
             session_start();
             unset($_SESSION['kwalbum_id']);
             unset($_SESSION['kwalbum_edit']);
-            setcookie('kwalbum', '', time() - 36000, '/');
+            setcookie('kwalbum', '', ['expires' => time() - 36000, 'path' => '/']);
             session_write_close();
             return null;
         }

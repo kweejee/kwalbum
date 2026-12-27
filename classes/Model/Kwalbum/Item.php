@@ -31,9 +31,9 @@ class Model_Kwalbum_Item extends Kwalbum_Model
     private $_location, $_location_name_hide_level, $_parent_location, $parent_location_name_hide_level;
     const EDIT_THUMB_MULTIPLIER = 4; // TODO: replace generated $limit with a user defined value from the browser
 
-    public static $hide_level_names = array('Public', 'Login Required', 'Private', 'Contributors Only', 'Editors Only', 'Admin Only');
+    public static $hide_level_names = ['Public', 'Login Required', 'Private', 'Contributors Only', 'Editors Only', 'Admin Only'];
 
-    static public $types = array(
+    static public $types = [
         0 => 'unknown',
         1 => 'gif', 2 => 'jpeg', 3 => 'png',
         /*40 => 'wmv',
@@ -53,8 +53,8 @@ class Model_Kwalbum_Item extends Kwalbum_Model
         56 => 'gpx',
         57 => 'geojson',
         255 => 'description only'
-    );
-    static private $_where = array();
+    ];
+    static private $_where = [];
     static private $_sort_field = 'sort_dt';
     static private $_sort_direction = 'ASC';
     static private $_gtlt = '<';
@@ -230,8 +230,8 @@ class Model_Kwalbum_Item extends Kwalbum_Model
             ->param(':visible_date', $this->visible_date)
             ->param(':sort_date', $this->sort_date)
             ->param(':count', (int)$this->count)
-            ->param(':latitude', $this->latitude ? $this->latitude : 0)
-            ->param(':longitude', $this->longitude ? $this->longitude : 0)
+            ->param(':latitude', $this->latitude ?: 0)
+            ->param(':longitude', $this->longitude ?: 0)
             ->param(':hide_level', $this->hide_level);
 
         $result = $query->execute();
@@ -313,13 +313,13 @@ class Model_Kwalbum_Item extends Kwalbum_Model
         if (!file_exists($delete_path) and !mkdir($delete_path)) {
             throw new Kohana_Exception(
                 'Directory :dir could not be created',
-                array(':dir' => Debug::path($delete_path))
+                [':dir' => Debug::path($delete_path)]
             );
         }
         if (!is_dir($delete_path) or !is_writable(realpath($delete_path))) {
             throw new Kohana_Exception(
                 'Directory :dir must be writable',
-                array(':dir' => Debug::path($delete_path))
+                [':dir' => Debug::path($delete_path)]
             );
         }
 
@@ -403,7 +403,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
                 if (!rename($old_name, $new_name)) {
                     throw new Kohana_Exception(
                         'Could not move :old to :new',
-                        array(':old' => Debug::path($old_name), ':new' => Debug::path($new_name))
+                        [':old' => Debug::path($old_name), ':new' => Debug::path($new_name)]
                     );
                 }
             }
@@ -422,17 +422,11 @@ class Model_Kwalbum_Item extends Kwalbum_Model
     {
         $width = imagesx($img);
         $height = imagesy($img);
-        switch ($rotation) {
-            case 90:
-            case 270:
-                $newimg = imagecreatetruecolor($height, $width);
-                break;
-            case 180:
-                $newimg = imagecreatetruecolor($width, $height);
-                break;
-            default:
-                $newimg = null;
-        }
+        $newimg = match ($rotation) {
+            90, 270 => imagecreatetruecolor($height, $width),
+            180 => imagecreatetruecolor($width, $height),
+            default => null,
+        };
         if ($newimg) {
             for ($i = 0; $i < $width; $i++) {
                 for ($j = 0; $j < $height; $j++) {
@@ -476,7 +470,6 @@ class Model_Kwalbum_Item extends Kwalbum_Model
             return;
         }
         imagejpeg($img, $path);
-        imagedestroy($img);
     }
 
     /**
@@ -499,7 +492,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
         $id = $this->id;
 
         $session = Session::instance();
-        $viewed_ids = $session->get('viewed_item_ids', array());
+        $viewed_ids = $session->get('viewed_item_ids', []);
         $count_it = true;
         if (in_array($id, $viewed_ids)) {
             $count_it = false;
@@ -533,7 +526,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
     public function get_tags(): array
     {
         if ($this->_tags === null) {
-            $this->_tags = array();
+            $this->_tags = [];
             $result = DB::query(Database::SELECT,
                 "SELECT name
                 FROM kwalbum_items_tags
@@ -561,7 +554,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
     public function get_persons(): array
     {
         if ($this->_persons === null) {
-            $this->_persons = array();
+            $this->_persons = [];
             $result = DB::query(Database::SELECT,
                 "SELECT name
                 FROM kwalbum_items_persons
@@ -583,9 +576,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
      */
     public function getComments(): array
     {
-        if ($this->_comments === null) {
-            $this->_comments = $this->_load_comments();
-        }
+        $this->_comments ??= $this->_load_comments();
         return $this->_comments;
     }
 
@@ -673,7 +664,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
                 $this->_comment_count = (int)$result[0]['count(*)'];
                 return $this->_comment_count;
             case 'hide_level_name':
-                return isset(Model_Kwalbum_Item::$hide_level_names[$this->hide_level]) ? Model_Kwalbum_Item::$hide_level_names[$this->hide_level] : 'unknown';
+                return Model_Kwalbum_Item::$hide_level_names[$this->hide_level] ?? 'unknown';
 //            default:
 //                throw new Exception("$id is not supported for getting");
         }
@@ -844,7 +835,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
         $this->has_comments = $this->loaded = false;
     }
 
-    function hide_if_needed(Model_Kwalbum_User $user)
+    public function hide_if_needed(Model_Kwalbum_User $user)
     {
         if (!$user->can_view_item($this)) {
             $id = $this->id;
@@ -859,8 +850,8 @@ class Model_Kwalbum_Item extends Kwalbum_Model
             $this->location = '';
             $this->visible_date = '0000-00-00 00:00:00';
             // Setting tags and persons to empty arrays will cause them to never be loaded
-            $this->_tags = array();
-            $this->_persons = array();
+            $this->_tags = [];
+            $this->_persons = [];
         } elseif ($this->_location_name_hide_level and $this->_location_name_hide_level > $user->permission_level or
             $this->_parent_location_name_hide_level and $this->_parent_location_name_hide_level > $user->permission_level
         ) {
@@ -928,7 +919,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
 
     private function _load_comments(): array
     {
-        $comments = array();
+        $comments = [];
         $result = DB::query(Database::SELECT,
             "SELECT id
 			FROM kwalbum_comments
@@ -1093,7 +1084,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
             ->param(':limit', $limit)
             ->execute();
 
-        $items = array();
+        $items = [];
         foreach ($result as $row) {
             $items[] = Model::factory('Kwalbum_Item')->load($row['id']);
         }

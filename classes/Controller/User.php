@@ -14,7 +14,7 @@ class Controller_User extends Controller_Kwalbum
     // allow to run in production
     const ALLOW_PRODUCTION = true;
 
-    function action_login(): void
+    public function action_login(): void
     {
         $this->template->content = new View('kwalbum/user/login');
 
@@ -35,7 +35,7 @@ class Controller_User extends Controller_Kwalbum
         $this->template->title = 'Logging In';
     }
 
-    function action_logout(): void
+    public function action_logout(): void
     {
         /* Cookie and session clearing is done in Model_Kwalbum_User, mostly
          * in_clear_cookies(). This is so that all session checking and clearing
@@ -45,7 +45,7 @@ class Controller_User extends Controller_Kwalbum
         $this->template->title = 'Logged Out';
     }
 
-    function action_upload(): void
+    public function action_upload(): void
     {
         $user = $this->user;
         if (!$user->can_add) {
@@ -68,7 +68,7 @@ class Controller_User extends Controller_Kwalbum
             . HTML::script($this->url . '/media/ajax/upload.js');
     }
 
-    function action_write(): void
+    public function action_write(): void
     {
         $user = $this->user;
         if (!$user->can_add) {
@@ -121,18 +121,18 @@ class Controller_User extends Controller_Kwalbum
         $template->head .= HTML::script('kwalbum/media/ajax/write.js');
     }
 
-    function action_register(): void
+    public function action_register(): void
     {
 
         $this->template->content = new View('kwalbum/user/register');
         $this->template->title = 'Register';
-        $form = array
-        (
+        $form =
+        [
             'name' => '',
             'login_name' => '',
             'email' => '',
             'password' => ''
-        );
+        ];
 
         // Copy the form as errors so the errors will be stored with keys
         // matching the form field names
@@ -149,8 +149,8 @@ class Controller_User extends Controller_Kwalbum
                 ->rule('email', 'not_empty')
                 ->rule('email', 'email')
                 ->rule('password', 'not_empty')
-                ->rule('name', 'min_length', array(':value', 2))
-                ->rule('name', 'max_length', array(':value', 40));
+                ->rule('name', 'min_length', [':value', 2])
+                ->rule('name', 'max_length', [':value', 40]);
 
             if ($post->check()) {
                 $data = $post->as_array();

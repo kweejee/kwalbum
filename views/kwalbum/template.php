@@ -43,15 +43,12 @@ $title = isset($title) ? $title.$config->title_separator.$config->title : $confi
 
 if (isset($content->item) and $content->item instanceof Model_Kwalbum_Item)
 {
-	$description = ($content->item->description
-		? $content->item->description
-		: ($date
+	$description = ($content->item->description ?: ($date
 			? ($location
 				? $content->item->filename
 				: $content->item->location
 			)
-			:$content->item->pretty_date
-		)
+			:$content->item->pretty_date)
 	);
 	if ($item->type == 'jpeg' or $item->type == 'gif' or $item->type == 'png')
 		$thumbnail_image = $item->getThumbnailURL($kwalbum_url);
@@ -77,7 +74,7 @@ $meta_image = isset($thumbnail_image) ? '<meta property="og:image" content="'.$t
 		echo HTML::style($kwalbum_url.'/media/css/default.css');
 		echo HTML::script('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js');
 		echo HTML::script('https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js');
-		echo isset($head) ? $head : null;
+		echo $head ?? null;
 	?>
 
 </head>

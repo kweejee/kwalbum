@@ -84,7 +84,7 @@ class Controller_Browse extends Controller_Kwalbum
         $view = new View('kwalbum/browse/comments');
         Model_Kwalbum_Comment::set_sort_field('create');
         Model_Kwalbum_Comment::set_sort_direction('DESC');
-        $view->items = Model_Kwalbum_Comment::get_thumbnails($this->page_number, $this->in_edit_mode);
+        $view->items = Model_Kwalbum_Comment::get_thumbnails($this->page_number);
         $this->template->content = $view;
         $this->template->title = 'browsing newest comments';
 

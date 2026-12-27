@@ -14,7 +14,7 @@
  */
 class Controller_Install extends Controller_Kwalbum
 {
-    private $_user = array('minNameLength' => 2, 'maxNameLength' => 40);
+    private $_user = ['minNameLength' => 2, 'maxNameLength' => 40];
 
     public function action_index(): void
     {
@@ -36,18 +36,18 @@ class Controller_Install extends Controller_Kwalbum
                 $this->template->bind('content', $view);
                 return;
             }
-        } catch (Exception $e) {
+        } catch (Exception) {
         }
 
         // Continue installation
 
-        $form = array
-        (
+        $form =
+        [
             'name' => '',
             'login_name' => '',
             'email' => '',
             'password' => '',
-        );
+        ];
 
         // Copy the form as errors so the errors will be stored with keys
         // matching the form field names
@@ -64,8 +64,8 @@ class Controller_Install extends Controller_Kwalbum
                 ->rule('login_name', 'not_empty')
                 ->rule('email', 'not_empty')
                 ->rule('password', 'not_empty')
-                ->rule('name', 'min_length', array(':value', $this->_user['minNameLength']))
-                ->rule('name', 'max_length', array(':value', $this->_user['maxNameLength']));
+                ->rule('name', 'min_length', [':value', $this->_user['minNameLength']])
+                ->rule('name', 'max_length', [':value', $this->_user['maxNameLength']]);
 
             if ($post->check()) {
                 $data = $post->as_array();
@@ -112,9 +112,9 @@ class Controller_Install extends Controller_Kwalbum
                     $location->save();
                     $this->template->content = new View('kwalbum/install/2');
                     return;
-                } catch (Exception $e) {
+                } catch (Exception) {
 //					echo '<pre>'.print_r($e, 1).'</pre>';
-                    $errors = array('db' => 'There was an error creating the database tables.');
+                    $errors = ['db' => 'There was an error creating the database tables.'];
                 }
             } else // Did not validate
             {

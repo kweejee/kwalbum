@@ -1,6 +1,6 @@
 <?php defined('SYSPATH') OR die('No direct access allowed.');
-return array
-(
+return
+[
 	/**
 	 * Title for the Kwalbum section of your website
 	 */
@@ -63,4 +63,4 @@ return array
      */
     ,'google_cloud_project_id' => ''
     ,'google_cloud_bucket_name' => ''
-);
+];

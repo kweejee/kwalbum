@@ -14,7 +14,7 @@ class Model_Kwalbum_Comment extends Kwalbum_Model
 {
     public $id, $name, $text, $item_id, $date;
     private $_ip;
-    static private $_where = array();
+    static private $_where = [];
     static private $_sort_field = 'kwalbum_comments.create_dt';
     static private $_sort_direction = 'DESC';
 
@@ -135,11 +135,9 @@ class Model_Kwalbum_Comment extends Kwalbum_Model
 
     static public function set_sort_field($sort_field)
     {
-        switch ($sort_field) {
-            case 'create':
-            default:
-                $sort_field = 'kwalbum_comments.create_dt';
-        }
+        $sort_field = match ($sort_field) {
+            default => 'kwalbum_comments.create_dt',
+        };
         Model_Kwalbum_Comment:: $_sort_field = $sort_field;
     }
 
@@ -170,7 +168,7 @@ class Model_Kwalbum_Comment extends Kwalbum_Model
             ->param(':limit', $limit)
             ->execute();
 
-        $thumbnails = array();
+        $thumbnails = [];
         $i = 0;
         foreach ($result as $row) {
             $thumbnails[$i]['item'] = Model::factory('Kwalbum_Item')->load($row['item_id']);

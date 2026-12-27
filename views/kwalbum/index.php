@@ -47,7 +47,7 @@ From here you can <?php echo HTML::anchor($kwalbum_url.'/~browse', '<b>browse al
 		$people = Model_Kwalbum_Person::get_name_array();
 		if ( ! $user->can_see_all)
 		{
-			$persons = array();
+			$persons = [];
 			foreach ($people as $name)
 			{
 				$length = strpos($name, ' ');

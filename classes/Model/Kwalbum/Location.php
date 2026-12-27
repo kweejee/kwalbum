@@ -9,7 +9,7 @@
  * @package kwalbum
  * @since 3.0 Jul 6, 2009
  */
-class Model_Kwalbum_Location extends Kwalbum_Model
+class Model_Kwalbum_Location extends Kwalbum_Model implements \Stringable
 {
     public $id, $name, $latitude, $longitude, $count, $child_count, $thumbnail_item_id, $parent_name,
         $name_hide_level, $coordinate_hide_level, $description;
@@ -212,15 +212,15 @@ class Model_Kwalbum_Location extends Kwalbum_Model
                 WHERE id = :id")
                 ->param(':id', $id)
                 ->param(':name', $this->name)
-                ->param(':latitude', $this->latitude ? $this->latitude : 0)
-                ->param(':longitude', $this->longitude ? $this->longitude : 0)
+                ->param(':latitude', $this->latitude ?: 0)
+                ->param(':longitude', $this->longitude ?: 0)
                 ->param(':count', (int)$this->count)
                 ->param(':child_count', (int)$this->child_count)
                 ->param(':thumbnail_item_id', (int)$this->thumbnail_item_id)
                 ->param(':parent_id', (int)$parent_id)
                 ->param(':name_hide_level', (int)$this->name_hide_level)
                 ->param(':coordinate_hide_level', (int)$this->coordinate_hide_level)
-                ->param(':description', $this->description ? $this->description : '');
+                ->param(':description', $this->description ?: '');
             $query->execute();
         }
 
@@ -250,7 +250,7 @@ class Model_Kwalbum_Location extends Kwalbum_Model
         if (count($result) == 1) {
             $parent_id = $result[0]['parent_location_id'];
         }
-        $new_location_id = $parent_id ? $parent_id : 1;
+        $new_location_id = $parent_id ?: 1;
         $count = DB::query(Database::UPDATE,
             "UPDATE kwalbum_items
             SET location_id = :new_id
@@ -296,7 +296,7 @@ class Model_Kwalbum_Location extends Kwalbum_Model
     /**
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return self::getFullName($this->parent_name, $this->name);
     }
@@ -352,7 +352,7 @@ class Model_Kwalbum_Location extends Kwalbum_Model
             $order = 'ORDER BY ' . $order;
         }
 
-        $locations = array();
+        $locations = [];
         if (!empty($name)) {
             // Split the parent location name from the specific location name
             $parent_name = '';
@@ -416,13 +416,13 @@ class Model_Kwalbum_Location extends Kwalbum_Model
             $result = $query->execute();
 
             if ($result->count() > 0) {
-                $new_locations = array();
+                $new_locations = [];
                 foreach ($result as $row) {
                     $new_locations[] = ($row['parent'] ? $row['parent'] . self::get_config('location_separator_1') : '') . $row['name'];
                     $not_names[] = $row['name'];
                 }
                 if (!$order) {
-                    usort($new_locations, 'strnatcasecmp');
+                    usort($new_locations, strnatcasecmp(...));
                 }
                 $locations = array_merge($locations, $new_locations);
                 if ($limit) {
@@ -453,13 +453,13 @@ class Model_Kwalbum_Location extends Kwalbum_Model
                 }
                 $result = $query->execute();
 
-                $new_locations = array();
+                $new_locations = [];
                 foreach ($result as $row) {
                     $new_locations[] = ($row['parent'] ? $row['parent'] . self::get_config('location_separator_1') : '') . $row['name'];
                     $not_names[] = $row['name'];
                 }
                 if (!$order) {
-                    usort($new_locations, 'strnatcasecmp');
+                    usort($new_locations, strnatcasecmp(...));
                 }
                 $locations = array_merge($locations, $new_locations);
                 if ($limit) {
@@ -488,12 +488,12 @@ class Model_Kwalbum_Location extends Kwalbum_Model
                     ->execute();
 
                 if ($result->count() > 0) {
-                    $new_locations = array();
+                    $new_locations = [];
                     foreach ($result as $row) {
                         $new_locations[] = ($row['parent'] ? $row['parent'] . self::get_config('location_separator_1') : '') . $row['name'];
                     }
                     if (!$order) {
-                        usort($new_locations, 'strnatcasecmp');
+                        usort($new_locations, strnatcasecmp(...));
                     }
                     $locations = array_merge($locations, $new_locations);
                     if ($limit) {
@@ -520,7 +520,7 @@ class Model_Kwalbum_Location extends Kwalbum_Model
                 $locations[] = ($row['parent'] ? $row['parent'] . self::get_config('location_separator_1') : '') . $row['name'];
             }
             if (!$order) {
-                usort($locations, 'strnatcasecmp');
+                usort($locations, strnatcasecmp(...));
             }
         }
 

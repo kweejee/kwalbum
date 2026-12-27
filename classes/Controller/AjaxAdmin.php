@@ -11,7 +11,7 @@
 
 class Controller_AjaxAdmin extends Controller_Kwalbum
 {
-    function action_EditLocationName(): void
+    public function action_EditLocationName(): void
     {
         $this->_testPermission();
         if (!empty($_POST['id'])) {
@@ -109,7 +109,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_GetLocationCoordinateHideLevel(): void
+    public function action_GetLocationCoordinateHideLevel(): void
     {
         $this->getHidelevelOptions('coordinate');
     }
@@ -121,7 +121,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_DeleteLocation(): void
+    public function action_DeleteLocation(): void
     {
         $this->_testPermission();
         Model::factory('Kwalbum_Location')
@@ -130,7 +130,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_EditPersonName(): void
+    public function action_EditPersonName(): void
     {
         $this->_testPermission();
         $person = (new Model_Kwalbum_Person)->load((int)$_POST['id']);
@@ -142,7 +142,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_DeletePerson(): void
+    public function action_DeletePerson(): void
     {
         $this->_testPermission();
         Model::factory('Kwalbum_Person')
@@ -151,7 +151,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_EditTagName(): void
+    public function action_EditTagName(): void
     {
         $this->_testPermission();
         $tag = (new Model_Kwalbum_Tag)->load((int)$_POST['id']);
@@ -163,7 +163,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_DeleteTag(): void
+    public function action_DeleteTag(): void
     {
         $this->_testPermission();
         Model::factory('Kwalbum_Tag')
@@ -172,7 +172,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_GetUserPermission(): void
+    public function action_GetUserPermission(): void
     {
         if (!empty($_GET['id'])) {
             $id = explode('_', $_GET['id']);
@@ -189,7 +189,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_EditUserPermission(): void
+    public function action_EditUserPermission(): void
     {
         $this->_testPermission();
         if (!empty($_POST['id'])) {
@@ -210,7 +210,7 @@ class Controller_AjaxAdmin extends Controller_Kwalbum
         exit;
     }
 
-    function action_DeleteUser(): void
+    public function action_DeleteUser(): void
     {
         $this->_testPermission();
         Model::factory('Kwalbum_User')

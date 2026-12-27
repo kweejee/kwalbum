@@ -175,7 +175,7 @@ class Kwalbum_ItemAdder
             return 'Missing file';
         }
         if ($file['error'] != UPLOAD_ERR_OK) {
-            return isset($this->error_messages[$file['error']]) ? $this->error_messages[$file['error']] : $file['error'];
+            return $this->error_messages[$file['error']] ?? $file['error'];
         }
 
         $item = $this->_item;
@@ -242,9 +242,9 @@ class Kwalbum_ItemAdder
             return $type;
         }
 
-        throw new Kohana_Exception(':type is not an acceptable file type', array(
+        throw new Kohana_Exception(':type is not an acceptable file type', [
             ':type' => $type
-        ));
+        ]);
     }
 
     /**
@@ -259,7 +259,7 @@ class Kwalbum_ItemAdder
     {
         return strtr(
             $old_name,
-            array(
+            [
                 ' ' => '_',
                 '&' => 'and',
                 '+' => 'plus',
@@ -281,7 +281,7 @@ class Kwalbum_ItemAdder
                     $old_name,
                     PATHINFO_EXTENSION) => strtolower(pathinfo($old_name, PATHINFO_EXTENSION)
                 ),
-            )
+            ]
         );
     }
 
@@ -305,14 +305,14 @@ class Kwalbum_ItemAdder
         if (!file_exists($path) and !mkdir($path)) {
             throw new Kohana_Exception(
                 'Directory :dir could not be created',
-                array(':dir' => Debug::path($path))
+                [':dir' => Debug::path($path)]
             );
         }
         $path .= '/' . $dirs[1];
         if (!file_exists($path) and !mkdir($path)) {
             throw new Kohana_Exception(
                 'Directory :dir could not be created',
-                array(':dir' => Debug::path($path))
+                [':dir' => Debug::path($path)]
             );
         }
         $path .= '/';
@@ -320,13 +320,13 @@ class Kwalbum_ItemAdder
         if (!file_exists($path . 't') and !@ mkdir($path . 't')) {
             throw new Kohana_Exception(
                 'Directory :dir could not be created',
-                array(':dir' => Debug::path($path . 't'))
+                [':dir' => Debug::path($path . 't')]
             );
         }
         if (!file_exists($path . 'r') and !@ mkdir($path . 'r')) {
             throw new Kohana_Exception(
                 'Directory :dir could not be created',
-                array(':dir' => Debug::path($path . 'r'))
+                [':dir' => Debug::path($path . 'r')]
             );
         }
 

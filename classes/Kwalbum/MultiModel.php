@@ -10,7 +10,7 @@
  * @since Nov 26, 2023
  */
 
-abstract class Kwalbum_MultiModel extends Kwalbum_Model
+abstract class Kwalbum_MultiModel extends Kwalbum_Model implements \Stringable
 {
     public int $id = 0;
     public string $name = '';
@@ -27,7 +27,7 @@ abstract class Kwalbum_MultiModel extends Kwalbum_Model
         $this->loaded = false;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->name;
     }
