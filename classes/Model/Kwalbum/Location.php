@@ -20,7 +20,7 @@ class Model_Kwalbum_Location extends Kwalbum_Model
      * @param int|string|null $id_or_name
      * @return $this
      */
-    public function __construct(int|string $id_or_name = null)
+    public function __construct(int|string|null $id_or_name = null)
     {
         if (is_int($id_or_name)) {
             $this->load($id_or_name);
@@ -345,7 +345,7 @@ class Model_Kwalbum_Location extends Kwalbum_Model
      * @param string $order
      * @return array
      */
-    static public function get_name_array(Model_Kwalbum_User &$user, int $min_count = 1, int $limit = null, int $offset = 0, string $name = '', string $order = ''): array
+    static public function get_name_array(Model_Kwalbum_User &$user, int $min_count = 1, int|null $limit = null, int $offset = 0, string $name = '', string $order = ''): array
     {
         $name = trim($name);
         if ($order) {
