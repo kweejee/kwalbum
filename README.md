@@ -29,6 +29,6 @@ Photos are groups by location, date, people, and tags instead.
 
 ## Requirements
 - Koseven 3.3.9+
-- PHP 7.1+
+- PHP 8.4+
 - GD module for PHP
 - MySQL 5.1+

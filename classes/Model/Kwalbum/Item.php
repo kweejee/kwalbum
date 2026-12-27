@@ -139,7 +139,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
      * @throws Exception
      * @todo Use a transaction
      */
-    public function save(string $create_date_from_previous_save = null): Model_Kwalbum_Item
+    public function save(string|null $create_date_from_previous_save = null): Model_Kwalbum_Item
     {
         // Set type
         $types = array_flip(Model_Kwalbum_Item::$types);
@@ -589,7 +589,7 @@ class Model_Kwalbum_Item extends Kwalbum_Model
         return $this->_comments;
     }
 
-    public function getPrettyDate(string $kwalbum_url = null): string
+    public function getPrettyDate(string|null $kwalbum_url = null): string
     {
         $datetime = explode(' ', $this->visible_date);
 
