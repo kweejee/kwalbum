@@ -35,7 +35,9 @@ class Model_Kwalbum_Item extends Kwalbum_Model
 
     static public $types = [
         0 => 'unknown',
-        1 => 'gif', 2 => 'jpeg', 3 => 'png',
+        1 => 'gif',
+        2 => 'jpeg',
+        3 => 'png',
         /*40 => 'wmv',
         41 => 'txt',
         42 => 'mp3',
@@ -44,9 +46,9 @@ class Model_Kwalbum_Item extends Kwalbum_Model
         45 => 'divx',
         46 => 'ogg',
         47 => 'wav',
-        48 => 'xml', 49 => 'gpx',
-        50 => 'ods', 51 => 'odt',
-        52 => 'flv',
+        48 => 'xml',
+        50 => 'ods',
+        51 => 'odt',
         53 => 'doc',
         54 => 'mpeg',
         55 => 'mp4',*/
