@@ -1,12 +1,7 @@
 <?php defined('SYSPATH') or die('No direct access allowed.');
 
-/**set_global
- *
- *
+/**
  * @author Tim Redmond
- * @copyright Copyright 2009-2012 Tim Redmond
- * @license GNU General Public License version 3 <http://www.gnu.org/licenses/>
- * @package kwalbum
  * @since 3.0 Jun 30, 2009
  */
 class Controller_Kwalbum extends Controller_Template
@@ -137,6 +132,7 @@ class Controller_Kwalbum extends Controller_Template
         // Set up user if logged in
         $this->user = Model::factory('Kwalbum_User');
         $this->user->load_from_cookie($this->request->action());
+        Model_Kwalbum_Item::append_where('max_hide_level', $this->user->permission_level);
 
         // item id
         if (0 < $this->request->param('id')) {

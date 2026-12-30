@@ -1,12 +1,7 @@
 <?php defined('SYSPATH') or die('No direct script access.');
 
 /**
- *
- *
  * @author Tim Redmond
- * @copyright Copyright 2009-2014 Tim Redmond
- * @license GNU General Public License version 3 <http://www.gnu.org/licenses/>
- * @package kwalbum
  * @since Sep 1, 2009
  */
 class Controller_Browse extends Controller_Kwalbum
@@ -111,6 +106,9 @@ class Controller_Browse extends Controller_Kwalbum
 
     public function action_member(): void
     {
+        if (1 > $this->user->permission_level) {
+            throw new HTTP_Exception_404();
+        }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 1);
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
@@ -118,8 +116,16 @@ class Controller_Browse extends Controller_Kwalbum
         $this->template->title = 'browsing member permissioned';
     }
 
+    public function action_private(): void
+    {
+        $this->action_privileged();
+    }
+
     public function action_privileged(): void
     {
+        if (2 > $this->user->permission_level) {
+            throw new HTTP_Exception_404();
+        }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 2);
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
@@ -129,6 +135,9 @@ class Controller_Browse extends Controller_Kwalbum
 
     public function action_contributor(): void
     {
+        if (3 > $this->user->permission_level) {
+            throw new HTTP_Exception_404();
+        }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 3);
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
@@ -136,8 +145,23 @@ class Controller_Browse extends Controller_Kwalbum
         $this->template->title = 'browsing contributor permissioned';
     }
 
+    public function action_editor(): void
+    {
+        if (5 > $this->user->permission_level) {
+            throw new HTTP_Exception_404();
+        }
+        $view = new View('kwalbum/browse/index');
+        Model_Kwalbum_Item::append_where('hide_level', 4);
+        $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
+        $this->template->content = $view;
+        $this->template->title = 'browsing editor permissioned';
+    }
+
     public function action_admin(): void
     {
+        if (5 > $this->user->permission_level) {
+            throw new HTTP_Exception_404();
+        }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 5);
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);

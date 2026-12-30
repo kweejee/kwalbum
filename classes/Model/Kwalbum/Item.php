@@ -1040,6 +1040,10 @@ class Model_Kwalbum_Item extends Kwalbum_Model
                 $query = (string)DB::query(null, " hide_level = :hide_level")
                     ->param(':hide_level', (int)$value);
                 break;
+            case 'max_hide_level':
+                $query = (string)DB::query(null, " hide_level <= :hide_level")
+                    ->param(':hide_level', (int)$value);
+                break;
             case 'user_id':
                 $query = (string)DB::query(null, " user_id = :user_id")
                     ->param(':user_id', (int)$value);
@@ -1069,11 +1073,14 @@ class Model_Kwalbum_Item extends Kwalbum_Model
      */
     static public function get_thumbnails(int $page_number = 1, bool $in_edit_mode = false)
     {
+        $where_query = self::get_where_query();
         $sort_field = Model_Kwalbum_Item::$_sort_field;
         $sort_direction = Model_Kwalbum_Item::$_sort_direction;
-        $query = 'SELECT kwalbum_items.id AS id
-			FROM kwalbum_items' . Model_Kwalbum_Item::get_where_query()
-            . " ORDER BY $sort_field $sort_direction, id $sort_direction
+        $query = "
+			SELECT kwalbum_items.id AS id
+			FROM kwalbum_items
+			$where_query
+			ORDER BY $sort_field $sort_direction, id $sort_direction
 			LIMIT :offset,:limit";
 
         $limit = self::get_config('items_per_page');

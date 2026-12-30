@@ -16,9 +16,8 @@ class Controller_Item extends Controller_Kwalbum
     {
         $this->auto_render = false;
         parent::before();
-        if ($this->request->action() != 'index' and
-            $this->item->hide_level > $this->user->permission_level) {
-            $this->request->action('hidden');
+        if ($this->item->hide_level > $this->user->permission_level) {
+            throw new HTTP_Exception_404();
         }
     }
 

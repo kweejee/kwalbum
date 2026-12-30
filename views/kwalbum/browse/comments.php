@@ -1,12 +1,6 @@
 <?php defined('SYSPATH') OR die('No direct access allowed.');
 /**
- *
- *
  * @author Tim Redmond
- * @copyright Copyright 2009-2012 Tim Redmond
- * @license GNU General Public License version 3 <http://www.gnu.org/licenses/>
- * @version 3.0 Jun 30, 2009
- * @package kwalbum
  * @since 3.0 Jun 30, 2009
  */
 
@@ -17,15 +11,14 @@ for($i = 1; $i <= $total_pages; $i++)
 	if ($i == $page_number)
 		$page_links .= "<span class='kwalbumCurrentIndex'>$i</span> ";
 	else
-		$page_links .= HTML::anchor($kwalbum_url.'/~browse/comments/page/'.$i,
-			$i).' ';
+		$page_links .= HTML::anchor("$kwalbum_url/~browse/comments/page/$i",	$i).' ';
 }
 $page_links = "<div class='kwalbumPageNumbers'>pages: $page_links</div>";
 
 
 // show page
 
-//echo $page_links;
+echo $page_links;
 
 if (count($items) == 0)
 	echo '<div class="kwalbumThumbnailBox"><h2>No items were found that have comments.</h2></div>';
@@ -45,4 +38,4 @@ foreach ($items as $item)
 	echo "</div>";
 }
 
-//echo $page_links;
+echo $page_links;

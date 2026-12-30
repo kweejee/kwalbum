@@ -226,6 +226,7 @@ class Controller_Install extends Controller_Kwalbum
 		          INDEX `user_id` (`user_id` ASC) ,
 		          INDEX `coordinates` (`latitude` ASC, `longitude` ASC) ,
 		          INDEX `sort_dt` (`sort_dt` ASC) ,
+		          INDEX `hide_level` (`hide_level` ASC) ,
 		          CONSTRAINT `user_id_i`
 		            FOREIGN KEY (`user_id` )
 		            REFERENCES `kwalbum_users` (`id` ),

@@ -152,12 +152,14 @@ class Model_Kwalbum_Comment extends Kwalbum_Model
 
     static public function get_thumbnails($page_number = 1): array
     {
+        $where_query = Model_Kwalbum_Item::get_where_query();
         $sort_field = Model_Kwalbum_Comment:: $_sort_field;
         $sort_direction = Model_Kwalbum_Comment:: $_sort_direction;
         $query = "SELECT kwalbum_items.id AS item_id, kwalbum_comments.id AS comment_id
 			FROM kwalbum_items
 			JOIN kwalbum_comments
-			WHERE kwalbum_items.id = kwalbum_comments.item_id
+			$where_query
+			AND kwalbum_items.id = kwalbum_comments.item_id
 			ORDER BY $sort_field $sort_direction
 			LIMIT :offset,:limit";
 
