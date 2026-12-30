@@ -24,7 +24,7 @@ for ($i = 1; $i <= $total_pages; $i++) {
         }
         if ($class) {
             $page_links .= HTML::anchor(
-                "{$kwalbum_url}/{$kwalbum_url_params}page/{$i}",
+                "{$kwalbum_url}{$kwalbum_browse_path}/{$kwalbum_url_params}page/{$i}",
                 $i,
                 ['class' => $class]
             ).' ';

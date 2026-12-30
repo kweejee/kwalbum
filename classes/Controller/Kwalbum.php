@@ -160,34 +160,11 @@ class Controller_Kwalbum extends Controller_Template
         if ($this->request->action() != 'media' and
             $this->request->controller() != 'Install') {
             $this->in_edit_mode = !empty($_SESSION['kwalbum_edit']);
-            $this->total_items = Model_Kwalbum_Item::get_total_items();
-            $this->total_pages = Model_Kwalbum_Item::get_page_number($this->total_items, $this->in_edit_mode);
-            $this->item_index = 0;
-            $page_number = (int)$this->request->param('page');
-
-            if ($page_number < 1 or $page_number > $this->total_pages) {
-                $page_number = 1;
-            }
-
-            if ($this->item) {
-                $this->item_index = Model_Kwalbum_Item::get_index($this->item->id, $this->item->sort_date);
-                $page_number = Model_Kwalbum_Item::get_page_number($this->item_index);
-                $this->next_item = $this->item->getNextItem();
-                if ($this->next_item->id)
-                    $this->next_item->hide_if_needed($this->user);
-                $this->previous_item = $this->item->getPreviousItem();
-                if ($this->previous_item->id)
-                    $this->previous_item->hide_if_needed($this->user);
-
-                $this->template->set_global('previous_item', $this->previous_item);
-                $this->template->set_global('next_item', $this->next_item);
-            }
+            $this->recalculate_global_page_vars();
 
             if ($redirect) {
                 header('Location: ' . $this->url . '/' . $this->params);
             }
-
-            $this->page_number = $page_number;
 
             $this->template->set_global('location', $this->location);
             $this->template->set_global('date', $this->date);
@@ -197,16 +174,45 @@ class Controller_Kwalbum extends Controller_Template
             $this->template->set_global('create_dt', $this->create_dt);
             $this->template->set_global('kwalbum_url_params', $this->params);
 
-            $this->template->set_global('total_items', $this->total_items);
-            $this->template->set_global('total_pages', $this->total_pages);
-            $this->template->set_global('item_index', $this->item_index);
-            $this->template->set_global('page_number', $this->page_number);
-
             $this->template->set_global('in_edit_mode', $this->in_edit_mode);
             $this->template->set_global('head', HTML::script($this->url . '/media/ajax/toggle.edit.js'));
         }
+
         $this->template->set_global('kwalbum_url', $this->url);
         $this->template->set_global('user', $this->user);
+    }
+
+    public function recalculate_global_page_vars(): void
+    {
+        $this->total_items = Model_Kwalbum_Item::get_total_items();
+        $this->total_pages = Model_Kwalbum_Item::get_page_number($this->total_items, $this->in_edit_mode);
+        $this->item_index = 0;
+        $page_number = (int)$this->request->param('page');
+
+        if ($page_number < 1 or $page_number > $this->total_pages) {
+            $page_number = 1;
+        }
+
+        if ($this->item) {
+            $this->item_index = Model_Kwalbum_Item::get_index($this->item->id, $this->item->sort_date);
+            $page_number = Model_Kwalbum_Item::get_page_number($this->item_index);
+            $this->next_item = $this->item->getNextItem();
+            if ($this->next_item->id)
+                $this->next_item->hide_if_needed($this->user);
+            $this->previous_item = $this->item->getPreviousItem();
+            if ($this->previous_item->id)
+                $this->previous_item->hide_if_needed($this->user);
+
+            $this->template->set_global('previous_item', $this->previous_item);
+            $this->template->set_global('next_item', $this->next_item);
+        }
+
+        $this->page_number = $page_number;
+
+        $this->template->set_global('total_items', $this->total_items);
+        $this->template->set_global('total_pages', $this->total_pages);
+        $this->template->set_global('item_index', $this->item_index);
+        $this->template->set_global('page_number', $this->page_number);
     }
 
     public function action_node_modules(): void

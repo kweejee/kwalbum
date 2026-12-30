@@ -13,6 +13,9 @@ class Controller_Browse extends Controller_Kwalbum
     {
         parent::before();
 
+        $controller = $this->request->controller();
+        $action = $this->request->action();
+        $this->template->set_global('kwalbum_browse_path', $action != 'index' ? "/~browse/{$action}" : '');
         if ($this->in_edit_mode && !empty($_POST['kwalbum_mass_check'])) {
             if (!empty($_POST['loc'])) {
                 $location = $_POST['loc'];
@@ -99,6 +102,7 @@ class Controller_Browse extends Controller_Kwalbum
     {
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 0);
+        $this->recalculate_global_page_vars();
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
         $this->template->content = $view;
         $this->template->title = 'browsing public permissioned';
@@ -111,6 +115,7 @@ class Controller_Browse extends Controller_Kwalbum
         }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 1);
+        $this->recalculate_global_page_vars();
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
         $this->template->content = $view;
         $this->template->title = 'browsing member permissioned';
@@ -128,6 +133,9 @@ class Controller_Browse extends Controller_Kwalbum
         }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 2);
+        $this->recalculate_global_page_vars();
+        $this->total_items = Model_Kwalbum_Item::get_total_items();
+        $this->total_pages = Model_Kwalbum_Item::get_page_number($this->total_items, $this->in_edit_mode);
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
         $this->template->content = $view;
         $this->template->title = 'browsing privileged permissioned';
@@ -140,6 +148,7 @@ class Controller_Browse extends Controller_Kwalbum
         }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 3);
+        $this->recalculate_global_page_vars();
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
         $this->template->content = $view;
         $this->template->title = 'browsing contributor permissioned';
@@ -152,6 +161,7 @@ class Controller_Browse extends Controller_Kwalbum
         }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 4);
+        $this->recalculate_global_page_vars();
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
         $this->template->content = $view;
         $this->template->title = 'browsing editor permissioned';
@@ -164,6 +174,7 @@ class Controller_Browse extends Controller_Kwalbum
         }
         $view = new View('kwalbum/browse/index');
         Model_Kwalbum_Item::append_where('hide_level', 5);
+        $this->recalculate_global_page_vars();
         $view->items = Model_Kwalbum_Item::get_thumbnails($this->page_number, $this->in_edit_mode);
         $this->template->content = $view;
         $this->template->title = 'browsing admin permissioned';
